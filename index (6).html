@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BellApp SAS — diseña con futuro y vístete con inteligencia</title>
+  <meta name="description" content="BellApp SAS: moda femenina inclusiva y sostenible. Carrito de compras, catálogo de prendas, creador de outfits con IA (demo) y registro de contacto." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --pink:#F9A8D4; /* rosa suave */
+      --pink-600:#EC4899; /* acento */
+      --black:#111111;
+      --white:#ffffff;
+      --ink:#1f1f1f;
+      --bg:#fff7fb;
+}
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;font-family:"Poppins",system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+    a{color:var(--pink-600);text-decoration:none}
+    img{max-width:100%;display:block}
+    .container{width:min(1200px,92%);margin-inline:auto}
+    .btn{display:inline-flex;align-items:center;gap:.5rem;border:none;border-radius:999px;padding:.9rem 1.2rem;font-weight:600;cursor:pointer;transition:transform .06s ease, box-shadow .2s ease}
+    .btn:active{transform:translateY(1px)}
+    .btn-primary{background:var(--black);color:var(--white);box-shadow:0 10px 20px rgba(0,0,0,.15)}
+    .btn-secondary{background:var(--pink-600);color:var(--white)}
+    .badge{display:inline-block;background:var(--black);color:#fff;padding:.35rem .7rem;border-radius:999px;font-size:.75rem;margin:.15rem 0}
+
+    /* Header */
+    header{position:sticky;top:0;background:rgba(255,255,255,.9);backdrop-filter:saturate(180%) blur(8px);border-bottom:1px solid #f0d9e7;z-index:20}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem 0}
+    .brand{display:flex;align-items:center;gap:.8rem}
+    .logo{width:40px;height:40px;border-radius:12px;background:radial-gradient(circle at 30% 30%, #ffe3ef, #f7b0d6 60%, #f09ac8);border:2px solid #222;position:relative}
+    .logo:after{content:"\2665";position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:22px;text-shadow:0 2px 0 rgba(0,0,0,.15)}
+    .brand h1{font-size:1.1rem;margin:0}
+    nav ul{display:flex;gap:1rem;list-style:none;padding:0;margin:0}
+    nav a{font-weight:500;color:#333}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:center;padding:3.5rem 0}
+    .hero .phone{width:100%;max-width:420px;margin:auto;aspect-ratio:9/18;border:12px solid #111;border-bottom-width:16px;border-top-width:16px;border-radius:28px;background:linear-gradient(180deg,#fff, #ffe7f3)}
+    .hero h2{font-size:clamp(1.6rem,3vw,2.4rem);margin:.2rem 0}
+    .lead{font-size:1.05rem;opacity:.86}
+    .hero-cta{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1rem}
+
+    /* Sections */
+    section{padding:2.5rem 0}
+    section h3{font-size:1.6rem;margin:0 0 1rem}
+    .card{background:#fff;border:1px solid #f5e1ec;border-radius:18px;padding:1.2rem;box-shadow:0 8px 22px rgba(249,168,212,.25)}
+
+    /* Features */
+    .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
+    .feature{display:grid;gap:.4rem}
+
+    /* Pricing */
+    .pricing{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem}
+    .price{border:2px solid #ffd0ea}
+    .price h4{margin:.2rem 0}
+    .price .amt{font-size:2rem;font-weight:700}
+
+    /* Catalog */
+    .catalog-controls{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1rem}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem}
+    .product{background:#fff;border:1px solid #f1d4e6;border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+    .pimg{aspect-ratio:4/5;background:#ffecf6;display:grid;place-items:center}
+    .pimg svg{width:60%;height:auto}
+    .pbody{padding:.9rem;display:grid;gap:.35rem}
+    .pname{font-weight:600}
+    .pquote{font-size:.85rem;opacity:.9}
+    .price-tag{font-weight:700}
+    .add-btn{margin-top:.4rem}
+
+    /* Cart */
+    .cart-fab{position:fixed;right:1rem;bottom:1rem;background:var(--pink-600);color:#fff;border:none;border-radius:999px;padding:1rem 1.2rem;font-weight:700;box-shadow:0 12px 24px rgba(0,0,0,.2);z-index:40}
+    dialog{border:none;border-radius:16px;padding:0;max-width:720px;width:92%}
+    .modal{padding:1rem}
+    .cart-list{display:grid;gap:.5rem}
+    .cart-row{display:grid;grid-template-columns:1fr 90px 120px 28px;gap:.5rem;align-items:center}
+    .cart-row input{width:100%;padding:.45rem;border:1px solid #eee;border-radius:10px}
+    .cart-total{display:flex;justify-content:space-between;align-items:center;margin-top:1rem;border-top:1px dashed #ffd0ea;padding-top:.8rem}
+
+    /* AI outfit */
+    .ai-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:1rem}
+    .ai-grid textarea, .ai-grid select{width:100%;padding:.7rem;border:1px solid #eed3e6;border-radius:12px;background:#fff}
+    .ai-out{min-height:220px}
+
+    /* Mission / Vision */
+    .mv{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem}
+
+    /* Footer */
+    footer{background:#111;color:#fff;padding:2rem 0;margin-top:2rem}
+    footer a{color:#fff;text-decoration:underline}
+
+    /* Responsive */
+    @media (max-width:880px){
+      .hero{grid-template-columns:1fr;}
+      .ai-grid{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <h1 style="margin:0">BELLAPP SAS</h1>
+          <small style="opacity:.8">diseña con futuro y vístete con inteligencia</small>
+        </div>
+      </div>
+      <nav aria-label="Principal">
+        <ul>
+          <li><a href="index (1).html">Inicio</a></li>
+          <li><a href="index (2).html">Descripción</a></li>
+          <li><a href="index (3).html">Características</a></li>
+          <li><a href="index (4).html">Catálogo</a></li>
+          <li><a href="index (5).html">IA Outfits</a></li>
+          <li><a href="index (6).html">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+<!-- IA Outfits (demo) -->
+    <section id="ia">
+      <div class="container">
+        <h3>Creador de Outfits con IA (demostración)</h3>
+        <div class="card ai-grid">
+          <div>
+            <label for="prefs"><strong>Cuéntanos tu plan del día / estilo deseado:</strong></label>
+            <textarea id="prefs" rows="5" placeholder="Ej: trabajo casual, clima fresco, preferencia por colores neutros…"></textarea>
+
+            <label for="armario" style="margin-top:.8rem;display:block"><strong>Selecciona prendas de tu armario BellApp:</strong></label>
+            <select id="armario" multiple size="6"></select>
+            <small>Tip: mantén presionada la tecla Ctrl/⌘ para seleccionar varias.</small>
+
+            <button class="btn btn-secondary" style="margin-top:1rem" id="btnAI">Crear outfit sugerido</button>
+          </div>
+          <div class="card ai-out" id="aiOut">
+            <em>Las sugerencias y frases de empoderamiento aparecerán aquí ✨</em>
+          </div>
+        </div>
+      </div>
+    </section>
+
+ <!-- Contacto / Registro -->
+    <section id="contacto">
+      <div class="container">
+        <h3>Contacto y registro</h3>
+        <div class="card" style="display:grid;gap:.8rem">
+          <form id="signup" onsubmit="event.preventDefault();alert('¡Gracias! Te contactaremos por correo.');this.reset()" style="display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
+            <div>
+              <label>Nombre</label>
+              <input required type="text" placeholder="Tu nombre" style="width:100%;padding:.7rem;border:1px solid #eed3e6;border-radius:12px;background:#fff" />
+            </div>
+            <div>
+              <label>Correo</label>
+              <input required type="email" placeholder="tu@email.com" style="width:100%;padding:.7rem;border:1px solid #eed3e6;border-radius:12px;background:#fff" />
+            </div>
+            <div>
+              <label>Ciudad</label>
+              <input type="text" placeholder="Ej: Bogotá" style="width:100%;padding:.7rem;border:1px solid #eed3e6;border-radius:12px;background:#fff" />
+            </div>
+            <div>
+              <label>Edad</label>
+              <input type="number" min="14" max="40" placeholder="14–40" style="width:100%;padding:.7rem;border:1px solid #eed3e6;border-radius:12px;background:#fff" />
+            </div>
+            <div style="grid-column:1/-1">
+              <button class="btn btn-primary" type="submit">Crear cuenta</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container" style="display:grid;gap:.8rem">
+      <strong>BELLAPP SAS</strong>
+      <span>Slogan: <em>diseña con futuro y vístete con inteligencia</em></span>
+      <span>&copy; <span id="year"></span> — Hecho con ♥ en Colombia</span>
+      <small>Este es un prototipo estático con fines educativos/demostrativos.</small>
+    </div>
+  </footer>
+
+  </script>
+</body>
+</html>
